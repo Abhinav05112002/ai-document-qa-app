@@ -12,6 +12,9 @@ from "../components/VideoPlayer";
 import TimestampSearch
 from "../components/TimestampSearch";
 
+import WebsiteSummary 
+from "../components/WebsiteSummary";
+
 const Dashboard = () => {
 
     const [fileId, setFileId] =
@@ -63,6 +66,8 @@ const Dashboard = () => {
                     <ChatBox
                         fileId={fileId}
                     />
+
+                    <WebsiteSummary />
 
                 </div>
 

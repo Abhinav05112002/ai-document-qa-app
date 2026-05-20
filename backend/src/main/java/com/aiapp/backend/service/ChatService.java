@@ -56,8 +56,7 @@ public class ChatService {
         );
 
         String answer =
-                llmService
-                .generateAnswer(prompt);
+                llmService.generateResponse(prompt);
 
         return ChatResponse.builder()
                 .answer(answer)

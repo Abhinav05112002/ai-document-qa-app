@@ -68,44 +68,9 @@ public class LlmService {
                 .getContent();
     }
     
-    public String generateAnswer(
-            String prompt) {
+    public String generateResponse(String prompt) {
 
-        LlmRequest request =
-                LlmRequest.builder()
-                .model("llama-3.1-8b-instant")
-                .messages(
-                    List.of(
-                        LlmRequest.Message.builder()
-                        .role("user")
-                        .content(prompt)
-                        .build()
-                    )
-                )
-                .build();
+        return generateSummary(prompt);
+    }  
 
-        HttpHeaders headers =
-                new HttpHeaders();
-
-        headers.setBearerAuth(apiKey);
-
-        headers.setContentType(
-                MediaType.APPLICATION_JSON);
-
-        HttpEntity<LlmRequest> entity =
-                new HttpEntity<>(request, headers);
-
-        ResponseEntity<LlmResponse> response =
-                restTemplate.postForEntity(
-                    apiUrl,
-                    entity,
-                    LlmResponse.class
-                );
-
-        return response.getBody()
-                .getChoices()
-                .get(0)
-                .getMessage()
-                .getContent();
-    }
 }
