@@ -10,6 +10,7 @@ export default function WebsiteSummary() {
 
     const summarizeWebsite = async () => {
 
+        console.log("Button clicked");
         const response =
             await axios.post(
                 "/api/websites/summarize",
@@ -21,19 +22,17 @@ export default function WebsiteSummary() {
 
     return (
         <div>
-            <input
-                type="text"
-                placeholder="Enter website URL"
-                value={url}
-                onChange={(e) =>
-                    setUrl(e.target.value)
-                }
-            />
 
-            <button onClick={summarizeWebsite}>
+            <input placeholder="Enter website URL" 
+                className="flex-1 border p-2 rounded" 
+                type="text" value={url} onChange={(e) =>
+                    setUrl(e.target.value)}/>
+            
+
+            <button className="bg-black text-white px-4 rounded" onClick={summarizeWebsite}>
                 Summarize Website
-            </button>
-
+            </button>        
+        
             <p>{summary}</p>
         </div>
     );
