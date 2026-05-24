@@ -11,15 +11,15 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
 	@Bean
-    public SecurityFilterChain securityFilterChain(
+public SecurityFilterChain securityFilterChain(
         HttpSecurity http)
         throws Exception {
 
     http
 
-        .cors(cors -> {})
-
         .csrf(csrf -> csrf.disable())
+
+        .cors(cors -> {})
 
         .authorizeHttpRequests(auth -> auth
 
@@ -28,8 +28,12 @@ public class SecurityConfig {
                 "/uploads/**"
             ).permitAll()
 
-            .anyRequest().authenticated()
-        );
+            .anyRequest().permitAll()
+        )
+
+        .formLogin(form -> form.disable())
+
+        .httpBasic(httpBasic -> httpBasic.disable());
 
     return http.build();
     }
