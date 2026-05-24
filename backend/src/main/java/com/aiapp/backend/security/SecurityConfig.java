@@ -12,26 +12,26 @@ public class SecurityConfig {
 
 	@Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+        HttpSecurity http)
+        throws Exception {
 
-        http
-            .csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth
-            		.requestMatchers(
-            			    "/api/auth/**",
-            			    "/api/files/**",
-            			    "/api/extracted/**",
-            			    "/api/summary/**",
-            			    "/api/transcripts/**",
-            			    "/api/timestamps/**",
-            			    "/api/chat/**",
-            			    "/api/**",
-            			    "/uploads/**"
-            			).permitAll()
-                .anyRequest().authenticated()
-            );
+    http
 
-        return http.build();
+        .cors(cors -> {})
+
+        .csrf(csrf -> csrf.disable())
+
+        .authorizeHttpRequests(auth -> auth
+
+            .requestMatchers(
+                "/api/**",
+                "/uploads/**"
+            ).permitAll()
+
+            .anyRequest().authenticated()
+        );
+
+    return http.build();
     }
 
     @Bean
